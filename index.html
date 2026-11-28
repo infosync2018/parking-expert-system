@@ -5,12 +5,12 @@
 @media(max-width:950px){.metrics{grid-template-columns:repeat(2,1fr)}.section-grid{grid-template-columns:1fr}.sidebar{width:205px}}@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:13px;gap:12px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto;padding:9px}.metrics{gap:8px}.card{padding:13px}.metric{font-size:24px}main{padding:19px 13px}.top{align-items:flex-start}.slots{grid-template-columns:repeat(4,1fr)}.tools{align-items:flex-start;flex-direction:column}.search{max-width:none}.report-grid{grid-template-columns:1fr}}
 </style></head><body>
 <div id="loginScreen" class="login-screen"><section class="login"><div class="brand"><div class="brand-icon">P</div>停車場專家系統</div><div class="eyebrow">SMART PARKING PLATFORM</div><h1>管理員登入</h1><p class="muted">登入以查看停車場即時營運資訊</p><label class="field">Supabase Project URL<input id="supabaseUrl" placeholder="https://xxxx.supabase.co" autocomplete="url"></label><label class="field">Supabase anon / publishable key<input id="supabaseKey" placeholder="貼上公開 anon / publishable key"></label><label class="field">管理員 Email<input id="username" type="email" placeholder="admin@example.com" autocomplete="username"></label><label class="field">管理員密碼<input id="password" type="password" autocomplete="current-password"></label><div id="loginError" class="error"></div><button class="primary" id="loginBtn">連線並登入　→</button><div class="hint">首次使用請先建立 Supabase 專案、執行 supabase-schema.sql，並在 Authentication → Users 建立管理員。<br><a href="https://github.com/infosync2018/parking-expert-system/blob/main/SUPABASE_SETUP.md" target="_blank" rel="noopener" style="color:var(--cyan)">查看雲端資料庫設定說明</a></div></section></div>
-<div id="app" class="app hide"><aside class="sidebar"><div class="brand"><div class="brand-icon">P</div>停車場專家系統</div><div><div class="nav-label">管理中心</div><nav class="nav"><button class="active" data-page="dashboard"><span>▦</span>營運總覽</button><button data-page="spaces"><span>▤</span>車位管理</button><button data-page="records"><span>⇄</span>進出場紀錄</button><button data-page="reports"><span>▥</span>營運報表</button></nav></div><div class="side-foot">系統版本 1.0.0 · 展示模式<br>© 停車場專家系統</div></aside>
+<div id="app" class="app hide"><aside class="sidebar"><div class="brand"><div class="brand-icon">P</div>停車場專家系統</div><div><div class="nav-label">管理中心</div><nav class="nav"><button class="active" data-page="dashboard"><span>▦</span>營運總覽</button><button data-page="spaces"><span>▤</span>車位管理</button><button data-page="records"><span>⇄</span>進出場紀錄</button><button data-page="reports"><span>▥</span>營運報表</button></nav></div><div class="side-foot">系統版本 1.0.1 · 雲端模式<br>© 停車場專家系統</div></aside>
 <main><header class="top"><div><h1 id="pageTitle">營運總覽</h1><p id="today">停車場即時營運狀態</p></div><div class="status">● 系統運作正常</div></header>
-<section id="dashboard" class="page active"><div class="metrics"><div class="card"><div class="metric-head">總車位 <span>▦</span></div><div class="metric">120</div><div class="trend">● 場站容量</div></div><div class="card"><div class="metric-head">目前在場 <span>🚘</span></div><div class="metric">86 <small>輛</small></div><div class="trend">↑ 使用率 71.7%</div></div><div class="card"><div class="metric-head">今日進場 <span>↘</span></div><div class="metric">214 <small>輛</small></div><div class="trend">↑ 較昨日 +8.2%</div></div><div class="card"><div class="metric-head">今日營收 <span>＄</span></div><div class="metric">18,650</div><div class="trend">↑ 較昨日 +5.4% · NT$</div></div></div>
+<section id="dashboard" class="page active"><div class="metrics"><div class="card"><div class="metric-head">總車位 <span>▦</span></div><div class="metric">—</div><div class="trend">● 場站容量</div></div><div class="card"><div class="metric-head">目前在場 <span>🚘</span></div><div class="metric">—</div><div class="trend">使用率尚未讀取</div></div><div class="card"><div class="metric-head">今日進場 <span>↘</span></div><div class="metric">—</div><div class="trend">今日統計</div></div><div class="card"><div class="metric-head">今日營收 <span>＄</span></div><div class="metric">—</div><div class="trend">NT$</div></div></div>
 <div class="section-grid"><div class="card"><h2>即時車位狀態 <span class="muted">／ A 區・B 區</span></h2><div class="slots" id="miniSlots"></div><div class="legend"><span><i class="dot"></i>空位</span><span><i class="dot busy"></i>使用中</span><span><i class="dot maint"></i>維護中</span></div></div><div class="card"><h2>今日進場趨勢</h2><div class="bars" id="bars"></div></div></div>
 <div class="card table-card"><div class="tools"><h2>最新進出場紀錄</h2><button class="outline" data-goto="records">查看全部 →</button></div><div class="table-scroll"><table><thead><tr><th>時間</th><th>車牌</th><th>類型</th><th>車位</th><th>狀態</th></tr></thead><tbody id="recentRows"></tbody></table></div></div></section>
-<section id="spaces" class="page"><p class="intro">檢視各車格目前狀態；以下為展示用模擬資料。</p><div class="card"><h2>全場車位配置（120 格）</h2><div class="slots" id="allSlots"></div><div class="legend"><span><i class="dot"></i>空位</span><span><i class="dot busy"></i>使用中</span><span><i class="dot maint"></i>維護中</span></div></div></section>
+<section id="spaces" class="page"><p class="intro">檢視雲端資料庫的實際車格狀態。</p><div class="card"><h2><span id="spaceTitle">全場車位配置（尚未讀取）</span></h2><div id="spaceNotice" class="empty-note" role="status">尚未讀取車位資料</div><button class="outline" id="reloadSpaces">重新讀取</button><div class="slots" id="allSlots" style="margin-top:12px"></div><div class="legend"><span><i class="dot"></i>空位</span><span><i class="dot busy"></i>使用中</span><span><i class="dot maint"></i>維護中</span></div></div></section>
 <section id="records" class="page"><p class="intro">資料直接讀寫 Supabase 雲端資料庫。</p><div class="card"><h2>車輛進場登記</h2><div class="tools" style="flex-wrap:wrap"><input class="search" id="entryPlate" placeholder="車牌號碼" style="max-width:190px"><select class="search" id="entrySpace" style="max-width:180px"><option value="">選擇空車位</option></select><select class="search" id="entryType" style="max-width:140px"><option>汽車</option><option>機車</option><option>其他</option></select><button class="primary" id="checkInBtn">確認進場</button></div><div id="entryMessage" class="empty-note"></div></div><div class="card table-card"><div class="tools"><h2>進出場明細</h2><input class="search" id="searchRecords" placeholder="搜尋車牌或車位…"></div><div class="table-scroll"><table><thead><tr><th>時間</th><th>車牌</th><th>類型</th><th>車位</th><th>狀態</th><th>操作</th></tr></thead><tbody id="allRows"></tbody></table></div></div></section>
 <section id="reports" class="page"><p class="intro">營收與車流統計概況（示範數據）。</p><div class="report-grid"><div class="card"><div class="metric-head">本月累計營收</div><div class="metric">NT$ 426,800</div><div class="trend">本月統計示意</div></div><div class="card"><div class="metric-head">本月總車次</div><div class="metric">5,842</div><div class="trend">本月統計示意</div></div></div><div class="card" style="margin-top:16px"><h2>本週每日進場車次</h2><div class="bars" id="reportBars"></div></div></section>
 </main></div>
@@ -34,9 +34,9 @@ async function login(){
     if(error)throw error;
     localStorage.setItem("parkingSupabaseConfig",JSON.stringify({url,key}));
     $("loginScreen").classList.add("hide");$("app").classList.remove("hide");
-    $("today").textContent=new Date().toLocaleDateString("zh-TW",{year:"numeric",month:"long",day:"numeric",weekday:"long"})+"　｜　雲端資料庫已連線";
+    $("today").textContent=new Date().toLocaleDateString("zh-TW",{year:"numeric",month:"long",day:"numeric",weekday:"long"})+"　｜　帳號已登入";
     await loadData();
-  }catch(e){showError(e.message||"登入失敗，請檢查設定與帳號。")}
+  }catch(e){if(!$("app").classList.contains("hide")){$("today").textContent="資料讀取異常："+(e.message||String(e));}else showError(e.message||"登入失敗，請檢查設定與帳號。")}
   finally{$("loginBtn").disabled=false;$("loginBtn").textContent="連線並登入　→"}
 }
 $("loginBtn").addEventListener("click",login);
@@ -46,7 +46,7 @@ function renderRows(id,data,actions=false){
   $(id).innerHTML=data.map(r=>'<tr><td>'+formatTime(r.entry_time)+'</td><td><b>'+r.plate+'</b></td><td>'+(r.status==="在場"?"進場":"出場")+'</td><td>'+r.space_id+'</td><td><span class="pill '+(r.status==="已離場"?"exit":"")+'">'+r.status+'</span></td>'+(actions?'<td>'+(r.status==="在場"?'<button class="outline" data-checkout="'+r.id+'">辦理離場</button>':'—')+'</td>':'')+'</tr>').join("")||'<tr><td colspan="'+(actions?6:5)+'" class="muted">目前沒有紀錄</td></tr>';
 }
 function renderSlots(id,spaces){
-  $(id).innerHTML=spaces.map(s=>'<div class="slot '+(s.status==="使用中"?"busy":s.status==="維護中"?"maint":"")+'">'+s.id+'</div>').join("");
+  $(id).replaceChildren(...spaces.map(s=>{const el=document.createElement("div");el.className="slot "+(s.status==="使用中"?"busy":s.status==="維護中"?"maint":"");el.textContent=s.id;el.title=s.status;return el;}));
 }
 function renderBars(id,values,labels){
   $(id).innerHTML=values.map((v,i)=>'<div class="bar-col"><div class="bar" style="height:'+Math.max(5,v)+'%"></div><small>'+labels[i]+'</small></div>').join("");
@@ -57,8 +57,16 @@ async function loadData(){
     db.from("parking_records").select("*").order("entry_time",{ascending:false}).limit(200),
     db.from("payments").select("amount,paid_at").gte("paid_at",new Date(new Date().setHours(0,0,0,0)).toISOString())
   ]);
-  if(spaceRes.error)throw spaceRes.error;if(recordRes.error)throw recordRes.error;if(paymentRes.error)throw paymentRes.error;
-  parkingSpaces=spaceRes.data||[];parkingRecords=recordRes.data||[];
+  if(spaceRes.error){$("spaceNotice").textContent="車位讀取失敗："+spaceRes.error.message;throw spaceRes.error;}
+  parkingSpaces=spaceRes.data||[];
+  $("spaceTitle").textContent="全場車位配置（"+parkingSpaces.length+" 格）";
+  $("spaceNotice").textContent=parkingSpaces.length?"已讀取 "+parkingSpaces.length+" 格｜空位 "+parkingSpaces.filter(s=>s.status==="空位").length+" 格":"資料庫未回傳車位，請檢查 SQL 初始化及讀取權限。";
+  renderSlots("miniSlots",parkingSpaces.slice(0,32));renderSlots("allSlots",parkingSpaces);
+  document.querySelectorAll("#dashboard .metric")[0].textContent=parkingSpaces.length;
+  $("entrySpace").replaceChildren(new Option("選擇空車位",""),...parkingSpaces.filter(s=>s.status==="空位").map(s=>new Option(s.id,s.id)));
+  if(recordRes.error)throw new Error("進出場資料："+recordRes.error.message);
+  if(paymentRes.error)throw new Error("付款資料："+paymentRes.error.message);
+  parkingRecords=recordRes.data||[];
   const active=parkingRecords.filter(r=>r.status==="在場").length;
   const today=new Date();today.setHours(0,0,0,0);
   const entries=parkingRecords.filter(r=>new Date(r.entry_time)>=today).length;
@@ -79,6 +87,7 @@ async function loadData(){
   document.querySelectorAll("#reports .metric")[0].textContent="NT$ "+revenue.toLocaleString("zh-TW");
   document.querySelectorAll("#reports .metric")[1].textContent=parkingRecords.length.toLocaleString("zh-TW");
 }
+$("reloadSpaces").addEventListener("click",async()=>{try{await loadData();$("today").textContent="雲端資料已更新";}catch(e){$("today").textContent="資料讀取異常："+(e.message||String(e));}});
 async function checkIn(){
   const plate=$("entryPlate").value.trim().toUpperCase(),space=$("entrySpace").value,type=$("entryType").value;
   if(!plate||!space){$("entryMessage").textContent="請輸入車牌並選擇空車位。";return}
