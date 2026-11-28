@@ -106,7 +106,7 @@ end; $$;
 -- 離場時計算費用（以每小時向上取整），更新車位並留下付款紀錄。
 create or replace function public.parking_check_out(p_record_id uuid, p_payment_method text default '現金')
 returns numeric language plpgsql security invoker set search_path = public as $$
-declare v_record public.parking_records%rowtype; v_hours numeric; v_rate numeric; v_cap numeric; v_fee numeric;
+declare v_record public.parking_records%rowtype; v_hours numeric; v_full_days numeric; v_remainder_hours numeric; v_rate numeric; v_cap numeric; v_fee numeric;
 begin
   if auth.uid() is null then raise exception '請先登入'; end if;
   select * into v_record from public.parking_records where id=p_record_id and status='在場' for update;
@@ -114,7 +114,9 @@ begin
   select hourly_rate,daily_cap into v_rate,v_cap from public.pricing_rules where is_active=true order by id limit 1;
   v_rate := coalesce(v_rate,30); v_cap := coalesce(v_cap,300);
   v_hours := greatest(1,ceil(extract(epoch from (now()-v_record.entry_time))/3600));
-  v_fee := least(v_hours*v_rate,v_cap);
+  v_full_days := floor(v_hours/24);
+  v_remainder_hours := mod(v_hours,24);
+  v_fee := (v_full_days*v_cap) + least(v_remainder_hours*v_rate,v_cap);
   update public.parking_records set exit_time=now(),fee=v_fee,status='已離場' where id=p_record_id;
   update public.parking_spaces set status='空位',updated_at=now() where id=v_record.space_id;
   insert into public.payments(record_id,amount,payment_method) values (p_record_id,v_fee,coalesce(nullif(p_payment_method,''),'現金'));
